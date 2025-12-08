@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Job Application</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    input, select {
+      margin: 10px;
+      padding: 8px;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+    }
+
+    #preview {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+
+    #error {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Job Application Form</h2>
+
+  <input type="text" id="name" placeholder="Your Name"><br>
+  <input type="email" id="email" placeholder="Your Email"><br>
+  <select id="position">
+    <option value="">Select Position</option>
+    <option value="Developer">Developer</option>
+    <option value="Designer">Designer</option>
+    <option value="Tester">Tester</option>
+  </select><br>
+
+  <button onclick="submitForm()">Submit</button>
+
+  <div id="error"></div>
+  <div id="preview"></div>
+
+  <script>
+    function submitForm() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const position = document.getElementById("position").value;
+      const error = document.getElementById("error");
+      const preview = document.getElementById("preview");
+
+      if (name === "" || email === "" || position === "") {
+        error.textContent = "Please fill all fields.";
+        preview.textContent = "";
+      } else {
+        error.textContent = "";
+        preview.innerHTML = "Preview:<br>Name: " + name + "<br>Email: " + email + "<br>Position: " + position;
+      }
+    }
+  </script>
+
+</body>
+</html>

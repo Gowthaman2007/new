@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <style>
+            #box{width:150px; height:150px;background:aqua; margin:20px;}
+            #target{width:200px;height:200px;background:lightgrey;margin:20px;}
+        </style>
+    </head>
+    <body>
+        <h2>Drag and drop example</h2>
+        <div id="box" draggable="true">Drag me</div> //div is used to alocate some space
+        <div id="target">Drop here</div>
+        <script>
+            let box=document.getElementById("box");
+            let target=document.getElementById("target");
+            target.addEventListener("dragover",e => e.preventDefault());
+            target.addEventListener("drop",function(){target.appendChild(box);});
+        </script>
+    </body>
+</html>

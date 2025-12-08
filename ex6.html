@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .quiz-box {
+      background-color: white;
+      padding: 20px;
+      border: 2px solid black;
+      border-radius: 10px;
+      width: 300px;
+      text-align: left;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-box">
+    <h2>JavaScript Quiz</h2>
+    <p>Q1: What does HTML stand for?</p>
+    <form id="quizForm">
+      <label><input type="radio" name="q1" value="a"> Hyper Text Markup Language</label>
+      <label><input type="radio" name="q1" value="b"> High Tech Machine Language</label>
+      <label><input type="radio" name="q1" value="c"> Home Tool Markup Language</label>
+      <button type="button" onclick="checkAnswer()">Submit</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      const answer = document.querySelector('input[name="q1"]:checked');
+      const result = document.getElementById("result");
+
+      if (!answer) {
+        result.textContent = "Please select an answer.";
+        result.style.color = "red";
+        return;
+      }
+
+      if (answer.value === "a") {
+        result.textContent = "Correct!  Your score: 1/1";
+        result.style.color = "green";
+      } else {
+        result.textContent = "Incorrect. Your score: 0/1";
+        result.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>

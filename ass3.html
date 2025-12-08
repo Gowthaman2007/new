@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Newsletter Subscription</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    input, button {
+      margin: 10px 5px;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    #message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Subscribe to Our Newsletter</h2>
+    <form id="subscriptionForm">
+      <input type="email" id="emailInput" placeholder="Enter your email" required>
+      <br>
+      <button type="submit">Subscribe</button>
+      <button type="button" id="copyBtn">Copy Email</button>
+    </form>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    const form = document.getElementById('subscriptionForm');
+    const emailInput = document.getElementById('emailInput');
+    const message = document.getElementById('message');
+    const copyBtn = document.getElementById('copyBtn');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+
+      try {
+        if (!validateEmail(email)) {
+          throw new Error(" Invalid email format");
+        }
+        message.textContent = " Subscribed successfully!";
+        message.style.color = "green";
+      } catch (err) {
+        message.textContent = err.message;
+        message.style.color = "red";
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailInput.value);
+        message.textContent = " Email copied to clipboard!";
+        message.style.color = "blue";
+      } catch (err) {
+        message.textContent = " Clipboard access failed.";
+        message.style.color = "red";
+      }
+    });
+
+    function validateEmail(email) {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email);
+    }
+  </script>
+</body>
+</html>

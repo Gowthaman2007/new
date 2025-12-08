@@ -1,0 +1,14 @@
+body{
+    background: rgb(34,193,195);
+    background: linear-gradient(0 deg, rgb(34,193,195);
+    background-attachment: fixed;
+    margin: 0%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+#form{
+    width: 400px; 
+    margin:20vh auto o auto;
+    background-color: whitesmoke;
+    border-radius: 5px;
+    padding: 30px;
+}

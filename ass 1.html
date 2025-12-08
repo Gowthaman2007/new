@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <title>Webinar Registration</title>
+  <link rel="stylesheet" href="ass1.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Join Our Webinar</h1>
+    <form id="registrationForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required />
+
+      <label for="topic">Topic</label>
+      <select id="topic" required>
+        <option value="">Select a topic</option>
+        <option value="AI">Artificial Intelligence</option>
+        <option value="WebDev">Web Development</option>
+        <option value="Cloud">Cloud Computing</option>
+      </select>
+
+      <label for="date">Date</label>
+      <input type="date" id="date" required />
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</body>
+</html>
